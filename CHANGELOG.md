@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Open Graph link preview image, generated from the dataset so the category legend reflects real counts (`scripts/generate_og_image.py`).
+- Open Graph link preview image, generated from the dataset so the category legend reflects real counts.
 - `CHANGELOG.md`, `CONTRIBUTING.md`, and `SECURITY.md`.
 
 ### Changed
