@@ -16,170 +16,173 @@ export const MOVEMENT_LABELS = {
   disability_rights: 'Disability rights',
   environmental_justice: 'Environmental justice',
   survivor_justice: 'Survivor justice',
-  language_revitalization: 'Language revitalization'
+  language_revitalization: 'Language revitalization',
+  treaty_rights: 'Treaty rights'
 }
 
 export const REGION_LABELS = {
   caribbean: 'Caribbean',
   north_america: 'North America',
   latin_america: 'Latin America',
-  africa: 'Africa'
+  africa: 'Africa',
+  europe: 'Europe',
+  oceania: 'Oceania'
 }
 
 export const EVENT_METADATA = {
   1: {
+    people: [],
+    places: ['New York', 'United States'],
+    movements: ['maroon_resistance'],
+    regions: ['north_america'],
+    influencedBy: []
+  },
+  2: {
     people: ['Nanny of the Maroons'],
     places: ['Jamaica'],
     movements: ['maroon_resistance', 'indigenous_sovereignty'],
     regions: ['caribbean'],
     influencedBy: []
   },
-  2: {
+  3: {
+    people: ['Jemmy'],
+    places: ['South Carolina', 'United States'],
+    movements: ['maroon_resistance'],
+    regions: ['north_america'],
+    influencedBy: [1]
+  },
+  4: {
+    people: ['Tacky'],
+    places: ['Jamaica'],
+    movements: ['maroon_resistance'],
+    regions: ['caribbean'],
+    influencedBy: [3]
+  },
+  5: {
     people: ['Phillis Wheatley'],
     places: ['Boston', 'United States'],
     movements: ['black_literature', 'abolition'],
     regions: ['north_america'],
     influencedBy: []
   },
-  3: {
+  6: {
+    people: ['Toussaint Louverture'],
+    places: ['Haiti'],
+    movements: ['abolition', 'maroon_resistance'],
+    regions: ['caribbean'],
+    influencedBy: [3, 4]
+  },
+  7: {
+    people: ['Mary Wollstonecraft'],
+    places: ['United Kingdom'],
+    movements: ['civil_rights'],
+    regions: ['europe'],
+    influencedBy: []
+  },
+  8: {
+    people: ['Thomas Hopkins Gallaudet', 'Laurent Clerc'],
+    places: ['Connecticut', 'United States'],
+    movements: ['disability_rights'],
+    regions: ['north_america'],
+    influencedBy: []
+  },
+  9: {
     people: ['Mary Prince'],
     places: ['Bermuda', 'Caribbean'],
     movements: ['abolition'],
     regions: ['caribbean'],
-    influencedBy: [1]
+    influencedBy: [2]
   },
-  4: {
+  10: {
+    people: ['Cinque'],
+    places: ['Connecticut', 'United States', 'Sierra Leone'],
+    movements: ['abolition'],
+    regions: ['north_america'],
+    influencedBy: [3]
+  },
+  11: {
     people: ['Frederick Douglass'],
     places: ['United States'],
     movements: ['abolition'],
     regions: ['north_america'],
-    influencedBy: [2, 3]
+    influencedBy: [5, 9]
   },
-  5: {
+  12: {
+    people: ['Elizabeth Cady Stanton', 'Lucretia Mott'],
+    places: ['New York', 'United States'],
+    movements: ['civil_rights'],
+    regions: ['north_america'],
+    influencedBy: [7]
+  },
+  13: {
     people: ['Sojourner Truth'],
     places: ['United States'],
     movements: ['abolition', 'civil_rights'],
     regions: ['north_america'],
-    influencedBy: [4]
+    influencedBy: [11]
   },
-  6: {
+  14: {
     people: ['Harriet Tubman'],
     places: ['United States'],
     movements: ['abolition', 'civil_rights'],
     regions: ['north_america'],
-    influencedBy: [4, 5]
+    influencedBy: [11, 13]
   },
-  7: {
+  15: {
     people: ['Susan La Flesche Picotte'],
     places: ['Nebraska', 'United States'],
     movements: ['public_health', 'indigenous_sovereignty'],
     regions: ['north_america'],
-    influencedBy: [6]
+    influencedBy: [14]
   },
-  8: {
+  16: {
     people: ['Ida B. Wells'],
     places: ['United States'],
     movements: ['anti_lynching', 'civil_rights'],
     regions: ['north_america'],
-    influencedBy: [4, 5]
+    influencedBy: [11, 13]
   },
-  9: {
+  17: {
+    people: ['Kate Sheppard'],
+    places: ['New Zealand'],
+    movements: ['civil_rights'],
+    regions: ['oceania'],
+    influencedBy: [12]
+  },
+  18: {
+    people: ['Clara Lemlich'],
+    places: ['New York', 'United States'],
+    movements: ['labor_rights'],
+    regions: ['north_america'],
+    influencedBy: []
+  },
+  19: {
+    people: [],
+    places: ['New York', 'United States'],
+    movements: ['labor_rights'],
+    regions: ['north_america'],
+    influencedBy: [18]
+  },
+  20: {
+    people: ['Carrie Chapman Catt'],
+    places: ['United States'],
+    movements: ['civil_rights'],
+    regions: ['north_america'],
+    influencedBy: [12, 17]
+  },
+  21: {
     people: ['Yuri Kochiyama'],
     places: ['United States'],
     movements: ['civil_rights'],
     regions: ['north_america'],
-    influencedBy: [8]
-  },
-  10: {
-    people: ['Zora Neale Hurston'],
-    places: ['United States'],
-    movements: ['black_literature', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [2]
-  },
-  11: {
-    people: ['Mendez family'],
-    places: ['California', 'United States'],
-    movements: ['school_desegregation', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [4]
-  },
-  12: {
-    people: ['Claudette Colvin'],
-    places: ['Alabama', 'United States'],
-    movements: ['civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [8, 11]
-  },
-  13: {
-    people: ['Dolores Huerta'],
-    places: ['California', 'United States'],
-    movements: ['labor_rights', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [12]
-  },
-  14: {
-    people: ['Nina Simone'],
-    places: ['United States'],
-    movements: ['civil_rights', 'black_literature'],
-    regions: ['north_america'],
-    influencedBy: [8, 12]
-  },
-  15: {
-    people: ['American Indian Movement'],
-    places: ['United States'],
-    movements: ['indigenous_sovereignty', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [7]
-  },
-  16: {
-    people: ['Combahee River Collective'],
-    places: ['United States'],
-    movements: ['black_feminism', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [5, 14]
-  },
-  17: {
-    people: ['Rigoberta Menchu'],
-    places: ['Guatemala'],
-    movements: ['indigenous_rights', 'civil_rights'],
-    regions: ['latin_america'],
-    influencedBy: [15]
-  },
-  18: {
-    people: ['Flossie Wong-Staal'],
-    places: ['United States'],
-    movements: ['public_health'],
-    regions: ['north_america'],
-    influencedBy: [7]
-  },
-  19: {
-    people: ['Disability Rights Movement'],
-    places: ['United States'],
-    movements: ['disability_rights', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [12, 13]
-  },
-  20: {
-    people: ['Wangari Maathai'],
-    places: ['Kenya'],
-    movements: ['environmental_justice', 'civil_rights'],
-    regions: ['africa'],
     influencedBy: [16]
   },
-  21: {
-    people: ['Tarana Burke'],
-    places: ['United States'],
-    movements: ['survivor_justice', 'civil_rights'],
-    regions: ['north_america'],
-    influencedBy: [16, 19]
-  },
   22: {
-    people: ['Land Back organizers'],
-    places: ['North America'],
-    movements: ['language_revitalization', 'indigenous_sovereignty'],
+    people: ['Henry Gerber'],
+    places: ['Illinois', 'United States'],
+    movements: ['civil_rights'],
     regions: ['north_america'],
-    influencedBy: [15, 17]
+    influencedBy: []
   },
   23: {
     people: ['Zora Neale Hurston'],
@@ -303,7 +306,7 @@ export const EVENT_METADATA = {
   40: {
     people: ['American Indian Movement'],
     places: ['Washington, D.C.', 'United States'],
-    movements: ['indigenous_sovereignty', 'treaty rights'],
+    movements: ['indigenous_sovereignty', 'treaty_rights'],
     regions: ['north_america'],
     influencedBy: [37, 15]
   },
@@ -444,7 +447,7 @@ export const EVENT_METADATA = {
     people: [],
     places: ['European Union'],
     movements: ['disability_rights'],
-    regions: [],
+    regions: ['europe'],
     influencedBy: [49, 48]
   }
 }
