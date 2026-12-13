@@ -18,14 +18,9 @@
 
 :root {
   --bg-base: #08090c;
-  --bg-overlay: #101317;
   --ink-900: #f2f7ff;
-  --ink-700: #c5d2e1;
-  --ink-500: #97a7ba;
   --accent-600: #00d6a4;
   --accent-700: #00b58c;
-  --line-soft: rgba(210, 225, 240, 0.18);
-  --card-shadow: 0 20px 34px rgba(0, 0, 0, 0.44);
 }
 
 * {
@@ -134,41 +129,6 @@ body {
 .view-mode-toggle button:focus-visible {
   outline: 2px solid var(--accent-600);
   outline-offset: 2px;
-}
-
-.screen {
-  width: 100%;
-  min-height: 100vh;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 56px;
-  position: relative;
-}
-
-.screen::before,
-.screen::after {
-  content: "";
-  position: absolute;
-  border: 1px dashed rgba(203, 218, 236, 0.2);
-  border-radius: 999px;
-  pointer-events: none;
-}
-
-.screen::before {
-  width: 380px;
-  height: 380px;
-  left: -120px;
-  top: 8%;
-}
-
-.screen::after {
-  width: 520px;
-  height: 520px;
-  right: -180px;
-  bottom: -160px;
 }
 
 .histography-container {
@@ -459,22 +419,12 @@ body {
      carries width/height attributes. 2:1 keeps the previous 1200x600 shape. */
   width: 100%;
   aspect-ratio: 2 / 1;
-  border-radius: 0;
-  box-shadow: none;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
   touch-action: pan-y;
 }
 
 .event-canvas:focus-visible {
   outline: 2px solid rgba(143, 231, 211, 0.94);
   outline-offset: 3px;
-}
-
-.event-canvas:hover {
-  transform: none;
-  box-shadow: none;
 }
 
 .empty-state {
@@ -856,17 +806,6 @@ body {
   border: 0;
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes slide-in-right {
   from {
     opacity: 0;
@@ -888,10 +827,6 @@ body {
 }
 
 @media (max-width: 1100px) {
-  .screen {
-    padding: 34px;
-  }
-
   .timeline-shell {
     grid-template-columns: 240px 1fr;
   }
@@ -999,16 +934,5 @@ body {
 
   .event-browser-list {
     max-height: 180px;
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
