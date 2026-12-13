@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import events from '../src/data/events.json'
-import { CATEGORY_COLORS, CATEGORY_GLOWS, EVENT_METADATA } from '../src/components/HistographyVisualization.jsx'
-import { MOVEMENT_LABELS, REGION_LABELS } from '../src/data/eventMetadata.js'
+import { CATEGORY_COLORS, CATEGORY_GLOWS } from '../src/data/categories.js'
+import { EVENT_METADATA, MOVEMENT_LABELS, REGION_LABELS } from '../src/data/eventMetadata.js'
 
 // Guards the dataset against malformed contributions. The visualization and
 // URL deep-linking both assume these invariants hold.
