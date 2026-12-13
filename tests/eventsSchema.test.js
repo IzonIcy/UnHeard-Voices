@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import events from '../src/data/events.json'
 import { CATEGORY_COLORS, CATEGORY_GLOWS, EVENT_METADATA } from '../src/components/HistographyVisualization.jsx'
+import { MOVEMENT_LABELS, REGION_LABELS } from '../src/data/eventMetadata.js'
 
 // Guards the dataset against malformed contributions. The visualization and
 // URL deep-linking both assume these invariants hold.
@@ -67,6 +68,61 @@ describe('events.json dataset', () => {
     // an id is missing from the map — this drift happened once already.
     const missing = events.map((event) => event.id).filter((id) => !(id in EVENT_METADATA))
     expect(missing, `events missing metadata: ${missing.join(', ')}`).toEqual([])
+  })
+
+  it('has no metadata entries for ids that are not events', () => {
+    const eventIds = new Set(events.map((event) => event.id))
+    const orphans = Object.keys(EVENT_METADATA).filter((id) => !eventIds.has(Number(id)))
+    expect(orphans, `metadata for ids with no event: ${orphans.join(', ')}`).toEqual([])
+  })
+
+  it('keys the metadata to the event it describes', () => {
+    // The dataset went from 22 events to 60 and the ids were renumbered, so
+    // the first 22 metadata entries pointed at the wrong events for months.
+    // These pairs are the guard: one known person per event, spread across
+    // both halves of the id range.
+    const known = [
+      [1, null],
+      [2, 'Nanny of the Maroons'],
+      [6, 'Toussaint Louverture'],
+      [11, 'Frederick Douglass'],
+      [14, 'Harriet Tubman'],
+      [17, 'Kate Sheppard'],
+      [21, 'Yuri Kochiyama'],
+      [23, 'Zora Neale Hurston'],
+      [48, 'Disability Rights Movement'],
+      [58, null]
+    ]
+    for (const [id, person] of known) {
+      const title = events.find((event) => event.id === id).title
+      const people = EVENT_METADATA[id].people
+      if (person === null) {
+        expect(people, `event ${id} (${title}) should not claim a person`).toEqual([])
+        continue
+      }
+      expect(people, `event ${id} is "${title}" but its metadata names ${people.join(', ') || 'nobody'}`).toContain(person)
+    }
+  })
+
+  it('labels every movement and region tag it uses', () => {
+    // An unlabelled tag renders raw in the detail panel and never matches a
+    // search scope, so the tag maps and the data have to move together.
+    for (const [id, metadata] of Object.entries(EVENT_METADATA)) {
+      expect(metadata.regions.length, `event ${id} has no region`).toBeGreaterThan(0)
+      expect(metadata.movements.length, `event ${id} has no movement`).toBeGreaterThan(0)
+      for (const movement of metadata.movements) {
+        expect(MOVEMENT_LABELS[movement], `event ${id} uses unlabelled movement "${movement}"`).toBeTruthy()
+      }
+      for (const region of metadata.regions) {
+        expect(REGION_LABELS[region], `event ${id} uses unlabelled region "${region}"`).toBeTruthy()
+      }
+      for (const target of metadata.influencedBy) {
+        expect(
+          events.some((event) => event.id === target),
+          `event ${id} says it was influenced by ${target}, which is not an event`
+        ).toBe(true)
+      }
+    }
   })
 
   it('has a color and glow for every category in the dataset', () => {
