@@ -80,7 +80,7 @@ src/
     categories.js     # category colors and glows
   hooks/
     useCanvasInteraction.js  # canvas sizing, painting, pointer, touch, keys, export
-  lib/                 # pure, unit-tested logic
+  lib/                 # pure logic and canvas painters
     canvasGeometry.js  # DPR-aware sizing, coordinate mapping
     drawing.js         # backdrop, timeline, and constellation painters
     eventView.js       # filtering, search, insights, related events

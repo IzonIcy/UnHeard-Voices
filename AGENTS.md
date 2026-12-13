@@ -31,7 +31,7 @@ src/
 │   └── categories.js     # category colors and glows
 ├── hooks/
 │   └── useCanvasInteraction.js  # canvas sizing, painting, pointer, touch, keys
-├── lib/                 # pure logic, unit tested without a canvas
+├── lib/                 # pure logic and canvas painters
 │   ├── canvasGeometry.js  # DPR-aware sizing, coordinate mapping
 │   ├── drawing.js         # backdrop, timeline, constellation painters
 │   ├── eventView.js       # filtering, search, insights, related events
