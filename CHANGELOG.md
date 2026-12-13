@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Open Graph link preview image, generated from the dataset so the category legend reflects real counts (`scripts/generate_og_image.py`).
+- Open Graph link preview image, generated from the dataset so the category legend reflects real counts.
 - `CHANGELOG.md`, `CONTRIBUTING.md`, and `SECURITY.md`.
 
 ### Changed
@@ -28,6 +28,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `src/styles/index.css` was indented with tabs while `timeline.css` used spaces, so
   Prettier considered it unformatted and would have rewritten it on any write. The
   built stylesheet is byte-identical before and after.
+- `HistographyVisualization.jsx` was 1,491 lines and held the canvas painters, the
+  view filtering, the interaction handlers, and the detail panel. It is now a
+  59-line composition over `lib/drawing.js`, `lib/eventView.js`,
+  `hooks/useCanvasInteraction.js`, and the filter, stage, and panel components. The
+  rendered markup is byte-identical to the previous component.
+- `scripts/generate_og_image.py` is removed. Nothing in the build read it, and it
+  duplicated the palette with macOS-only font paths; the committed PNG stays.
+- Dead CSS from earlier layouts is gone, and the two runtime fallback sets the
+  schema test already rules out.
 
 ### Fixed
 
