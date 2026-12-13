@@ -55,7 +55,7 @@ const press = async (canvas, key) => {
   })
 }
 
-const panelTitle = (container) => container.querySelector('.event-detail-panel h2, .event-detail-panel h3, .event-detail-panel')?.textContent ?? ''
+const panelTitle = (container) => container.querySelector('#event-detail-title, .event-detail-panel h2, .event-detail-panel h3')?.textContent ?? ''
 
 describe('canvas keyboard navigation', () => {
   it('reaches the first event with ArrowRight, not the second', async () => {
