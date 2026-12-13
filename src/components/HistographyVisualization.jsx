@@ -6,9 +6,6 @@ import FilterRail from './FilterRail.jsx'
 import TimelineStage from './TimelineStage.jsx'
 import '../styles/timeline.css'
 
-export { CATEGORY_COLORS, CATEGORY_GLOWS } from '../data/categories.js'
-export { EVENT_METADATA } from '../data/eventMetadata.js'
-
 function HistographyVisualization({
   events,
   viewMode,

@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The event metadata is keyed to the right events again. Expanding the dataset to 60 events renumbered the originals, so the first 22 entries described the wrong ones: event 1, the 1712 New York revolt, carried Nanny of the Maroons. Nine entries moved to their event's current id, 13 events got an entry for the first time, `treaty rights` became the real `treaty_rights` key, and the European Accessibility Act has its region. Three schema tests now guard the mapping.
+
 - Escape now dismisses the event detail panel wherever focus is, not only when the canvas has it. The panel declares `aria-modal`, but Escape was bound to the canvas alone, so activating a related event (which re-renders the panel and drops focus to the body) left it stuck open. Covered by `tests/keyboardNav.test.jsx`.
 - PNG export no longer bakes in the hover glow. The snapshot is taken after a redraw with the highlight cleared, so the image matches the event its filename claims.
 
