@@ -39,7 +39,7 @@ The canvas takes keyboard input. Arrows move the highlight, `Home` and `End` jum
 
 60 events in `src/data/events.json`, each with an id, a title, an integer year in `date`, a display `year` string (one entry is `c. 1730`), a category, a description, and a Wikipedia article title. Entries run 1712 to 2025, and the schema test allows 1700 to 2026. The categories are `arts`, `civil_rights`, `disability`, `indigenous`, `labor`, `lgbtq`, `resistance`, `science`, and `women`.
 
-The people, places, movements, regions, and influence links behind the detail panel and the search scopes live in `EVENT_METADATA`, in the same file as the renderer.
+The people, places, movements, regions, and influence links behind the detail panel and the search scopes live in `EVENT_METADATA` in `src/data/eventMetadata.js`, next to the movement and region display labels.
 
 ## Run it
 
@@ -62,18 +62,28 @@ pnpm preview      # serve the production build
 
 ## How it is built
 
-Vite 8 and React 19, plain JSX. The visualization is a hand-written Canvas 2D renderer in `src/components/HistographyVisualization.jsx`: no D3, no charting library, no force simulation. `src/App.jsx` owns the URL-synced state and passes it down. Pure logic lives in `src/lib/` so it can be unit tested without a canvas.
+Vite 8 and React 19, plain JSX. The visualization is a hand-written Canvas 2D renderer: no D3, no charting library, no force simulation. `src/App.jsx` owns the URL-synced state and passes it down. `HistographyVisualization.jsx` composes the rail, stage, and detail panel; the painters live in `src/lib/drawing.js`, and the canvas wiring in `src/hooks/useCanvasInteraction.js`. Pure logic lives in `src/lib/` so it can be unit tested without a canvas.
 
 The canvas is authored in CSS pixels and the backing store is scaled by `devicePixelRatio`, so hairlines stay sharp on a retina display. The category rail collapsing or the window moving between displays both trigger a redraw.
 
 ```
 src/
-  App.jsx              # state, URL sync, filter controls
+  App.jsx              # state, URL sync, view-mode header
   components/
-    HistographyVisualization.jsx  # canvas renderer, detail panel, EVENT_METADATA
-  data/events.json     # the dataset
+    HistographyVisualization.jsx  # composes the rail, stage, and detail panel
+    FilterRail.jsx                # search, scopes, categories, years, event list
+    TimelineStage.jsx             # canvas, insights, legend, export, tooltip
+    EventDetailPanel.jsx          # description, tags, related events, source
+  data/
+    events.json       # the dataset
+    eventMetadata.js  # people, places, movements, regions, influences, labels
+    categories.js     # category colors and glows
+  hooks/
+    useCanvasInteraction.js  # canvas sizing, painting, pointer, touch, keys, export
   lib/                 # pure, unit-tested logic
     canvasGeometry.js  # DPR-aware sizing, coordinate mapping
+    drawing.js         # backdrop, timeline, and constellation painters
+    eventView.js       # filtering, search, insights, related events
     interaction.js     # tooltip clamping, keyboard index resolution
     starLayout.js      # deterministic constellation positions
     exportImage.js     # PNG download
@@ -83,7 +93,7 @@ tests/                 # vitest + jsdom
 
 ## Tests
 
-`pnpm test` runs nine vitest files in jsdom: the dataset schema, the geometry and layout functions, tooltip clamping and keyboard index resolution, DPR-aware canvas sizing, mobile layout, and PNG filename derivation.
+`pnpm test` runs ten vitest files in jsdom: the dataset schema, the geometry and layout functions, filtering and search, tooltip clamping and keyboard index resolution, DPR-aware canvas sizing, mobile layout, and PNG filename derivation.
 
 ## Deploy
 

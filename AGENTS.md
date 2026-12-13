@@ -19,12 +19,22 @@ There is no `typecheck` script — the project is untyped JSX.
 
 ```
 src/
-├── App.jsx              # state, URL sync, filter controls
+├── App.jsx              # state, URL sync, view-mode header
 ├── components/
-│   └── HistographyVisualization.jsx  # canvas renderer, detail panel, EVENT_METADATA
-├── data/events.json     # the dataset (1712-2025)
+│   ├── HistographyVisualization.jsx  # composes the rail, stage, detail panel
+│   ├── FilterRail.jsx                # search, scopes, categories, years, list
+│   ├── TimelineStage.jsx             # canvas, insights, legend, export, tooltip
+│   └── EventDetailPanel.jsx          # description, tags, related events, source
+├── data/
+│   ├── events.json     # the dataset (1712-2025)
+│   ├── eventMetadata.js  # people, places, movements, regions, influences, labels
+│   └── categories.js     # category colors and glows
+├── hooks/
+│   └── useCanvasInteraction.js  # canvas sizing, painting, pointer, touch, keys
 ├── lib/                 # pure logic, unit tested without a canvas
 │   ├── canvasGeometry.js  # DPR-aware sizing, coordinate mapping
+│   ├── drawing.js         # backdrop, timeline, constellation painters
+│   ├── eventView.js       # filtering, search, insights, related events
 │   ├── interaction.js     # tooltip clamping, keyboard index resolution
 │   ├── starLayout.js      # deterministic constellation positions
 │   └── exportImage.js     # PNG download

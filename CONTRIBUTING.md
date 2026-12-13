@@ -13,12 +13,12 @@ pnpm install
 ## Before you push
 
 ```bash
-pnpm lint     # eslint src/
+pnpm lint     # eslint src tests *.config.js
 pnpm test     # vitest run
 pnpm build    # production bundle
 ```
 
-A Husky `pre-commit` hook runs `pnpm test`, so a failing test blocks the commit. There is no pre-push hook; if you want the full gate, run all three.
+A Husky `pre-commit` hook runs `pnpm lint` and `pnpm test`, so a failing check blocks the commit. There is no pre-push hook; if you want the full gate, run all three.
 
 CI runs the same lint, test, and build on every push to `main` and every pull request, plus a gitleaks secret scan.
 
@@ -26,8 +26,8 @@ CI runs the same lint, test, and build on every push to `main` and every pull re
 
 - 2-space indent, single quotes, no semicolons at the end of statements
 - Named exports for anything reusable; the React component in a `.jsx` file is the default export
-- Pure logic belongs in `src/lib/` with a unit test next to it in `tests/`. Geometry, hit testing, keyboard mapping, and filename derivation are all pure functions precisely so they can be tested without a canvas or a layout engine — keep it that way
-- Keep the canvas component doing rendering and event wiring only. If you find yourself writing arithmetic in a `useEffect`, extract it
+- Pure logic belongs in `src/lib/` with a unit test next to it in `tests/`. Geometry, hit testing, filtering, keyboard mapping, and filename derivation are all pure functions precisely so they can be tested without a canvas or a layout engine — keep it that way
+- Keep `TimelineStage.jsx` and the canvas hook doing rendering and event wiring only. If you find yourself writing arithmetic in an effect, extract it
 - Comment the _why_, not the what. The comments in `src/lib/` are mostly regression notes; match that
 - Don't add dependencies. A static JSON dataset and a hand-rolled canvas have kept the bundle and the deploy trivial
 
@@ -51,10 +51,10 @@ Two files, and the schema test in `tests/eventsSchema.test.js` will tell you if 
 
 - `id` must be a unique integer
 - `date` is an integer year between 1700 and 2026; `year` is the display string and must match `date` after stripping an optional `c. ` prefix
-- `category` must be one of the nine in the list above. A new category also needs an entry in both `CATEGORY_COLORS` and `CATEGORY_GLOWS` in `HistographyVisualization.jsx` and in the valid set in the schema test
+- `category` must be one of the nine in the list above. A new category also needs an entry in both `CATEGORY_COLORS` and `CATEGORY_GLOWS` in `src/data/categories.js` and in the valid set in the schema test
 - `wikiLink` is the article _title_, not a URL — the detail view builds the URL
 
-2. Add the matching `EVENT_METADATA` entry in `src/components/HistographyVisualization.jsx`, keyed by the event id:
+2. Add the matching `EVENT_METADATA` entry in `src/data/eventMetadata.js`, keyed by the event id:
 
 ```js
 61: {

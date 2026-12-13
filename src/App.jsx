@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import HistographyVisualization from './components/HistographyVisualization.jsx'
 import eventsData from './data/events.json'
+import { ALL_SEARCH_SCOPES } from './lib/eventView.js'
 
 const VIEW_MODES = new Set(['timeline', 'constellation'])
-const ALL_SEARCH_SCOPES = ['title', 'person', 'movement', 'place']
 
 const toInteger = (value) => {
   const parsed = Number.parseInt(value ?? '', 10)
@@ -145,8 +145,6 @@ function App() {
           onYearChange={setYearRange}
           onEventSelect={(event) => setSelectedEventId(event?.id ?? null)}
           selectedEvent={selectedEvent}
-          minYear={minYear}
-          maxYear={maxYear}
           activeCategories={activeCategories}
           onActiveCategoriesChange={setActiveCategories}
           searchQuery={searchQuery}
