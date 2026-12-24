@@ -86,4 +86,4 @@ are computed from event identity so they stay put when filters change.
 - [ ] TypeScript strict mode
 - [ ] Release workflow (GitHub Actions → Vercel)
 - [ ] Custom domain
-- [ ] Blog post
+- [x] Blog post

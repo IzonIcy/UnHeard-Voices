@@ -64,8 +64,8 @@ describe('events.json dataset', () => {
   })
 
   it('has EVENT_METADATA for every event id', () => {
-    // Search scopes, related-events, and tags silently return nothing when
-    // an id is missing from the map — this drift happened once already.
+    // Search scopes, related-events, and tags read the metadata directly, so
+    // an id missing from the map throws — this drift happened once already.
     const missing = events.map((event) => event.id).filter((id) => !(id in EVENT_METADATA))
     expect(missing, `events missing metadata: ${missing.join(', ')}`).toEqual([])
   })

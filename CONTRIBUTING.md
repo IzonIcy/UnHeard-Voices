@@ -51,7 +51,7 @@ Two files, and the schema test in `tests/eventsSchema.test.js` will tell you if 
 
 - `id` must be a unique integer
 - `date` is an integer year between 1700 and 2026; `year` is the display string and must match `date` after stripping an optional `c. ` prefix
-- `category` must be one of the nine in the list above. A new category also needs an entry in both `CATEGORY_COLORS` and `CATEGORY_GLOWS` in `src/data/categories.js` and in the valid set in the schema test
+- `category` must be one of the nine in `eventsSchema.test.js`: `arts`, `civil_rights`, `disability`, `indigenous`, `labor`, `lgbtq`, `resistance`, `science`, or `women`. A new category also needs an entry in both `CATEGORY_COLORS` and `CATEGORY_GLOWS` in `src/data/categories.js` and in the valid set in the schema test
 - `wikiLink` is the article _title_, not a URL — the detail view builds the URL
 
 2. Add the matching `EVENT_METADATA` entry in `src/data/eventMetadata.js`, keyed by the event id:
@@ -68,7 +68,7 @@ Two files, and the schema test in `tests/eventsSchema.test.js` will tell you if 
 
 Real entries have exactly `people`, `places`, `movements`, `regions`, and `influencedBy`. All five are arrays of strings, except `influencedBy`, which is an array of event ids. Use an empty array rather than omitting a key.
 
-The schema test fails if an event id is missing from `EVENT_METADATA`. That has bitten before: search scopes, related-event lookups, and tags all return nothing silently for a missing entry rather than erroring.
+The schema test fails if an event id is missing from `EVENT_METADATA`. That has bitten before: search scopes, related-event lookups, and tags all read the metadata directly, so a missing entry throws instead of degrading.
 
 Movements and regions are free-form strings, but they get display labels from `MOVEMENT_LABELS` and `REGION_LABELS` in the same file. Add a label there for anything you introduce so the filter chips read properly.
 
