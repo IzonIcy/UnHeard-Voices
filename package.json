@@ -29,14 +29,17 @@
     "globals": "^17.12.0",
     "husky": "^9.1.7",
     "jsdom": "^30.1.1",
-    "vite": "^8.3.3",
+    "vite": "^8.3.7",
     "vitest": "^5.0.2"
   },
   "packageManager": "pnpm@10.31.0",
   "pnpm": {
     "overrides": {
       "html-encoding-sniffer": "^4.0.0",
-      "js-yaml": "^4.3.2"
+      "js-yaml": "^4.3.2",
+      "parse5": "^8.1.1",
+      "semver": "^6.3.2",
+      "zod": "^4.6.6"
     }
   }
 }
