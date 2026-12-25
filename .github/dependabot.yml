@@ -9,6 +9,11 @@ updates:
       - dependency-name: brace-expansion
         dependency-type: indirect
       - dependency-type: direct
+    groups:
+      react:
+        patterns:
+          - react
+          - react-dom
 
   - package-ecosystem: github-actions
     directory: "/"
