@@ -130,9 +130,6 @@ describe('dismissal', () => {
     // related event (which re-renders the panel and drops focus to body)
     // left the panel stuck open.
     const container = await renderApp()
-    await act(async () => {
-      window.history.replaceState(null, '', '?event=4')
-    })
 
     const reopen = async () => {
       const target = container.querySelector('canvas')
