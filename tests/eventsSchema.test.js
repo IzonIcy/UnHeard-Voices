@@ -20,7 +20,7 @@ describe('events.json dataset', () => {
     const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index)
     expect(duplicates, `duplicate ids: ${duplicates.join(', ')}`).toEqual([])
     for (const event of events) {
-      expect(typeof event.id, `event id must be a number: ${JSON.stringify(event.id)}`).toBe('number')
+      expect(Number.isInteger(event.id), `event id must be an integer: ${JSON.stringify(event.id)}`).toBe(true)
     }
   })
 

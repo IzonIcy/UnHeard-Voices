@@ -14,19 +14,6 @@ describe('computeStarLayout', () => {
     expect(computeStarLayout(ALL_IDS)).toEqual(computeStarLayout(ALL_IDS))
   })
 
-  it('returns identical slots no matter which subset a consumer looks at', () => {
-    // The caller builds this map once from the full dataset and looks slots
-    // up by id, so hiding a category cannot move anything. The angle comes
-    // from position in the full ordering rather than a hash, which is what
-    // keeps the distribution even without giving up that stability.
-    const layout = computeStarLayout(ALL_IDS)
-    const visible = ALL_IDS.filter((id) => id % 2 === 0)
-
-    for (const id of visible) {
-      expect(layout[id]).toEqual(computeStarLayout(ALL_IDS)[id])
-    }
-  })
-
   it('keeps slots addressable by id for a filtered subset', () => {
     const layout = computeStarLayout(ALL_IDS)
     const evenIds = ALL_IDS.filter((id) => id % 2 === 0)
